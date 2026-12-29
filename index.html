@@ -2,6 +2,8 @@
 <html>
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusFlow</title>
 </head>
 <body>
   <h1>CampusFlow</h1>
@@ -12,23 +14,29 @@
   <p id="total">Total: ₹0</p>
 
   <script>
-    let expenses = [];
+    let expenses = JSON.parse(localStorage.getItem("expenses") || "[]");
 
     function addExpense() {
-      const title = document.getElementById("title").value;
-      const amount = Number(document.getElementById("amount").value);
+      const titleInput = document.getElementById("title");
+      const amountInput = document.getElementById("amount");
+      const title = titleInput.value.trim();
+      const amount = Number(amountInput.value);
       if (!title || amount <= 0) return alert("Enter a title and amount");
 
       expenses.push({ title, amount });
+      titleInput.value = "";
+      amountInput.value = "";
       show();
     }
 
     function deleteExpense(index) {
       expenses.splice(index, 1); // remove 1 item at this position
-      show();                    // redraw the list and total
+      show();                    // save and redraw
     }
 
     function show() {
+      localStorage.setItem("expenses", JSON.stringify(expenses));
+
       const list = document.getElementById("list");
       list.innerHTML = "";
       let total = 0;
@@ -48,6 +56,8 @@
 
       document.getElementById("total").textContent = "Total: ₹" + total;
     }
+
+    show(); // display saved expenses when the page opens
   </script>
 </body>
 </html>
