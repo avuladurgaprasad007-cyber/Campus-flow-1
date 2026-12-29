@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+</head>
+<body>
+  <h1>CampusFlow</h1>
+  <input id="title" placeholder="Title">
+  <input id="amount" type="number" placeholder="Amount">
+  <button onclick="addExpense()">Add</button>
+  <ul id="list"></ul>
+  <p id="total">Total: ₹0</p>
+
+  <script>
+    let expenses = [];
+
+    function addExpense() {
+      const title = document.getElementById("title").value;
+      const amount = Number(document.getElementById("amount").value);
+      if (!title || amount <= 0) return alert("Enter a title and amount");
+
+      expenses.push({ title, amount });
+      show();
+    }
+
+    function deleteExpense(index) {
+      expenses.splice(index, 1); // remove 1 item at this position
+      show();                    // redraw the list and total
+    }
+
+    function show() {
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      let total = 0;
+
+      expenses.forEach((e, index) => {
+        const item = document.createElement("li");
+        item.textContent = e.title + " - ₹" + e.amount + " ";
+
+        const btn = document.createElement("button");
+        btn.textContent = "Delete";
+        btn.onclick = () => deleteExpense(index);
+
+        item.appendChild(btn);
+        list.appendChild(item);
+        total += e.amount;
+      });
+
+      document.getElementById("total").textContent = "Total: ₹" + total;
+    }
+  </script>
+</body>
+</html>
